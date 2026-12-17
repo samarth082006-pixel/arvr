@@ -1,0 +1,141 @@
+Creating a Unity Project
+
+1. Open Unity Hub.
+2. Click New Project.
+3. Select Universal 3D.
+4. Enter the project name as FlappyBird.
+5. Select the project location.
+6. Click Create Project.
+
+Importing the Bird Model
+
+1. Open the Unity project.
+2. Drag the exported FBX file from the Desktop into the Assets folder.
+3. Drag the bird model from Assets into the Hierarchy window.
+4. Adjust its position and scale.
+5. Add a camera and directional light.
+6. Position the camera to view the bird properly.
+
+Creating Obstacles (Pipes)
+
+1. Right-click in the Hierarchy window.
+2. Select 3D Object → Cylinder.
+3. Scale the cylinder to create a pipe.
+4. Change its material colour to green.
+5. Duplicate the pipe using Ctrl + D.
+6. Place one pipe above and another below.
+7. Leave a gap between the pipes for the bird to pass through.
+
+Creating the Bird Movement Script
+1. Go to the Assets folder.
+2. Right-click → Create → Scripting → MonoBehaviour Script (or C# Script).
+3. Name it BirdMovement.
+4. Open the script.
+5. Enter the following code.
+
+
+using UnityEngine;
+
+public class BirdMovement : MonoBehaviour
+{
+    public float jumpForce = 5f;
+    public Rigidbody rb;
+
+    void Start()
+    {
+        rb = GetComponent<Rigidbody>();
+    }
+
+    void Update()
+    {
+        if (Input.GetKeyDown(KeyCode.Space))
+        {
+            rb.linearVelocity = Vector3.up * jumpForce;
+        }
+    }
+}
+
+
+6. Save the script.
+7. Select the bird in the Hierarchy.
+8. Add a Rigidbody component.
+9. Drag the BirdMovement script onto the bird.
+10. Set the Rigidbody gravity and test the movement using the Spacebar.
+
+Creating Pipe Movement
+1. Create another C# script named PipeMovement.
+2. Open the script and enter the following code.
+
+using UnityEngine;
+
+public class PipeMovement : MonoBehaviour
+{
+    public float speed = 3f;
+
+    void Update()
+    {
+        transform.position +=
+            Vector3.left * speed * Time.deltaTime;
+
+        if (transform.position.x < -10)
+        {
+            Destroy(gameObject);
+        }
+    }
+}
+
+
+
+3. Attach the script to the pipe objects.
+4. Press Play to test the movement.
+
+Creating Pipe Spawning
+
+1. Create an empty GameObject.
+2. Rename it PipeSpawner.
+3. Create a C# script named PipeSpawner.
+4. Enter the following code.
+
+using UnityEngine;
+
+public class PipeSpawner : MonoBehaviour
+{
+    public GameObject pipe;
+    public float spawnTime = 2f;
+
+    void Start()
+    {
+        InvokeRepeating("SpawnPipe", 1f, spawnTime);
+    }
+
+    void SpawnPipe()
+    {
+        float y = Random.Range(-2f, 2f);
+
+        Instantiate(pipe,
+            new Vector3(10, y, 0),
+            Quaternion.identity);
+    }
+}
+
+5. Attach the script to PipeSpawner.
+6. Drag the pipe prefab into the Pipe field in the Inspector.
+7. Set Spawn Time to 2 seconds.
+
+Creating the Game Scene
+
+1. Add a background using a Plane or Quad.
+2. Apply a sky-blue material.
+3. Position the bird in the centre.
+4. Place the camera facing the bird and pipes.
+5. Adjust the lighting.
+6. Make sure all objects are visible in the Game window.
+
+Testing the Game
+
+1. Click the Play button in Unity.
+2. Press the Spacebar to make the bird fly upward.
+3. Allow gravity to bring the bird downward.
+4. Avoid hitting the pipes.
+5. Check whether the pipes move from right to left.
+6. Test the spawning of new pipes.
