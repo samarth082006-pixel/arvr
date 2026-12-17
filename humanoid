@@ -1,0 +1,81 @@
+Step 1: Open Blender and create a basic model
+
+1. Open Blender.
+2. Delete the default objects if required.
+3. Press Shift + A.
+4. Select Mesh → Cube.
+5. Scale the cube to create the main body of the humanoid.
+6. Press Tab to enter Edit Mode.
+7. Use S to scale the cube according to the required body shape.
+
+Step 2: Create the humanoid body
+1. Press Tab to enter Edit Mode.
+2. Press Ctrl + R to add loop cuts.
+3. Add approximately 3 loop cuts to divide the body.
+4. Select the required faces.
+5. Use E (Extrude) to extend the selected faces.
+6. Extrude the upper portion to create the neck and head.
+7. Extrude the side portions to create both arms.
+8. Extrude the lower portion to create both legs.
+9. Adjust the shape using Scale and Move tools.
+10. Press Tab to return to Object Mode.
+
+Step 3: Add an Armature (Skeleton)
+1. Go to Object Mode.
+2. Press Shift + A.
+3. Select Armature → Single Bone.
+4. An armature bone will appear in the workspace.
+5. Select the armature.
+6. Go to Object Data Properties.
+7. Open Viewport Display.
+8. Enable In Front to make the bones visible through the humanoid body.
+
+Step 4: Create bones for the humanoid
+1. Select the armature.
+2. Press Tab to enter Edit Mode.
+3. Select the existing bone.
+4. Press E to extrude a new bone.
+5. Use Y to constrain the extrusion along the Y-axis, if required by the bone position.
+6. Create bones for the spine, neck and head.
+7. Extrude additional bones for the left and right arms.
+8. Create bones for both legs.
+9. Adjust the bones so that they align with the humanoid body.
+10. Press Tab to exit Edit Mode.
+
+Step 5: Connect the humanoid body with bones
+1. Go to Object Mode.
+2. Select the humanoid body.
+3. Hold Shift and select the armature.
+4. Press Ctrl + P.
+5. Select Armature Deform → With Automatic Weights.
+6. Blender automatically assigns the bones to the body.
+7. The humanoid model is now connected to its skeleton.
+
+Step 6: Test the bones in Pose Mode
+1. Select the armature.
+2. Change Object Mode to Pose Mode.
+3. Select any bone.
+4. Press R to rotate the selected bone.
+5. Press G to move the selected bone.
+6. Test the movement of the arms, legs and head.
+7. Check whether the humanoid body follows the bones correctly.
+
+Step 7: Animate the humanoid using Keyframes
+1. Select the armature.
+2. Enter Pose Mode.
+3. Move the timeline to frame 1.
+4. Select the bones and set the initial pose.
+5. Press I to insert a keyframe.
+6. Move the timeline to frame 20.
+7. Rotate the arms and legs to create a different pose.
+8. Press I again to insert another keyframe.
+9. Move the timeline to frame 40.
+10. Change the humanoid's pose and insert another keyframe.
+
+Step 8: Play the animation
+1. Move the timeline to the beginning.
+2. Press the Spacebar to play the animation.
+3. Observe the movement of the humanoid.
+4. Adjust the keyframes if required.
+5. Save the Blender project using Ctrl + S
+
